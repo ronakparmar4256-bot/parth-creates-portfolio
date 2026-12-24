@@ -569,7 +569,7 @@ a {
   min-height: 92svh;
   display: grid;
   grid-template-rows: 1fr auto;
-  padding-top: 4.8rem;
+  padding-top: 4.5rem;
 }
 
 .hero__canvas {
@@ -577,13 +577,13 @@ a {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  min-height: calc(92svh - 8.5rem);
+  min-height: calc(92svh - 8.2rem);
 }
 
 /* Giant Wordmark spanning across desktop behind the cropped bust portrait */
 .hero__wordmark-wrap {
   position: absolute;
-  top: clamp(2rem, 8vh, 5.2rem);
+  top: clamp(1rem, 4.5vh, 3.2rem);
   left: 0;
   right: 0;
   z-index: 1;
@@ -592,7 +592,7 @@ a {
 }
 
 .hero__kicker {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.55rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.34em;
@@ -606,10 +606,10 @@ a {
   margin: 0;
   display: flex;
   justify-content: center;
-  font-size: clamp(3.8rem, 15.8vw, 15.2rem);
+  font-size: clamp(3.3rem, 13.8vw, 13rem);
   font-weight: 800;
-  line-height: 0.84;
-  letter-spacing: -0.058em;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
   overflow: hidden;
   perspective: 1000px;
 }
@@ -640,7 +640,8 @@ a {
 .hero__portrait-layer {
   position: relative;
   z-index: 3;
-  width: min(460px, 82vw);
+  width: min(430px, 42vw);
+  min-width: 290px;
   aspect-ratio: 736 / 644;
   display: flex;
   align-items: flex-end;
@@ -1165,6 +1166,11 @@ a {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.9rem, 1.8vw, 1.35rem);
+}
+
+.work-grid[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  justify-content: center;
 }
 
 .work-card {
@@ -2470,10 +2476,50 @@ a {
     top: 1.5rem;
   }
 
+  .hero {
+    min-height: auto;
+  }
+
+  .hero__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero__stage {
+    min-height: auto;
+    padding-top: 5.2rem;
+  }
+
+  .hero__canvas {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: auto;
+    padding: 0.75rem 0 1.5rem;
+    gap: 0.5rem;
+  }
+
+  .hero__wordmark-wrap {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    margin-bottom: 0.25rem;
+  }
+
+  .hero__kicker {
+    letter-spacing: 0.22em;
+    font-size: 0.6rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2.8rem, 14vw, 4.8rem);
+  }
+
   .hero__portrait-layer {
-    width: min(340px, 86vw);
+    width: min(300px, 78vw);
+    min-width: 0;
     aspect-ratio: 736 / 644;
-    margin-top: 4rem;
+    margin-top: 0;
   }
 
   .hero__side {
@@ -2484,11 +2530,25 @@ a {
     max-width: none;
     text-align: center;
     align-items: center;
-    margin-top: 0.75rem;
+    margin-top: 0.35rem;
   }
 
   .hero__side--right {
-    display: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.6rem;
+  }
+
+  .hero__cta-circle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hero__cta-label {
+    font-size: 1.05rem;
   }
 
   .hero__bottom {
@@ -2501,17 +2561,62 @@ a {
     display: none;
   }
 
+  .intro-stats {
+    gap: 0.75rem;
+    margin: 1.6rem 0;
+    padding: 1.1rem 0;
+  }
+
+  .intro-stats strong {
+    font-size: clamp(1.1rem, 4.2vw, 1.5rem);
+  }
+
+  .intro-stats span {
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+  }
+
   .craft-strip__grid {
     grid-template-columns: 1fr;
   }
 
-  .work-grid {
+  .work-grid,
+  .work-grid[data-count="2"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.85rem;
   }
 
   .work-box__hint {
     display: none;
+  }
+
+  .reel-play-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .reel-hud {
+    left: 0.4rem;
+    right: 0.4rem;
+    bottom: 0.4rem;
+    gap: 0.25rem;
+  }
+
+  .hud-btn {
+    padding: 0.26rem 0.48rem;
+    font-size: 0.52rem;
+  }
+
+  .hud-btn.btn-mute {
+    display: none;
+  }
+
+  .work-card__title {
+    font-size: 0.92rem;
+  }
+
+  .work-card__sub {
+    font-size: 0.75rem;
   }
 
   .service-trigger {
@@ -2529,6 +2634,13 @@ a {
 
   .field-row {
     grid-template-columns: 1fr;
+  }
+
+  .fab-book {
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.42rem 0.85rem 0.42rem 0.42rem;
+    font-size: 0.6rem;
   }
 }
 

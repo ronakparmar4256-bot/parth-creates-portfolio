@@ -127,12 +127,19 @@
 
   // 6. Reel Filters (compact 1-box showcase)
   const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+  const workGrid = document.querySelector(".work-grid");
   const workCards = Array.from(document.querySelectorAll(".work-card"));
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const f = btn.dataset.filter;
       filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-      workCards.forEach((card) => card.classList.toggle("is-hidden", !(f === "all" || card.dataset.format === f)));
+      let visibleCount = 0;
+      workCards.forEach((card) => {
+        const show = f === "all" || card.dataset.format === f;
+        card.classList.toggle("is-hidden", !show);
+        if (show) visibleCount += 1;
+      });
+      if (workGrid) workGrid.dataset.count = String(visibleCount);
     });
   });
 
