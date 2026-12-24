@@ -125,46 +125,14 @@
     });
   }
 
-  // 6. Sticky Scroll Story
-  const story = document.getElementById("scroll-story");
-  const chapters = Array.from(document.querySelectorAll(".story-chapter"));
-  const storyProgress = document.getElementById("story-progress");
-  const storyOrbit = document.getElementById("story-orbit");
-  const storyCards = Array.from(document.querySelectorAll(".story-card"));
-
-  function updateStory() {
-    if (!story) return;
-    const rect = story.getBoundingClientRect();
-    const scrollable = Math.max(1, story.offsetHeight - window.innerHeight);
-    const p = Math.min(1, Math.max(0, -rect.top / scrollable));
-
-    if (storyProgress) storyProgress.style.transform = `scaleX(${p})`;
-    if (storyOrbit) storyOrbit.style.transform = `scale(${0.86 + p * 0.22}) rotate(${-22 + p * 95}deg)`;
-
-    storyCards.forEach((card, idx) => {
-      const drift = idx === 1 ? -1 : 1;
-      const y = (p - 0.5) * -95 * drift;
-      const rot = (idx === 1 ? 8 : -8) + (p - 0.5) * 12 * drift;
-      const scale = 0.92 + Math.sin(p * Math.PI) * 0.1;
-      card.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
-      card.style.opacity = String(0.28 + Math.sin(Math.min(1, Math.max(0, p * 1.15)) * Math.PI) * 0.68);
-    });
-
-    const activeIdx = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
-    chapters.forEach((ch, idx) => ch.classList.toggle("is-active", idx === activeIdx));
-  }
-
-  window.addEventListener("scroll", updateStory, { passive: true });
-  updateStory();
-
-  // 7. Reel Filters
+  // 6. Reel Filters (compact 1-box showcase)
   const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
-  const workRows = Array.from(document.querySelectorAll(".work-row"));
+  const workCards = Array.from(document.querySelectorAll(".work-card"));
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const f = btn.dataset.filter;
       filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-      workRows.forEach((row) => row.classList.toggle("is-hidden", !(f === "all" || row.dataset.format === f)));
+      workCards.forEach((card) => card.classList.toggle("is-hidden", !(f === "all" || card.dataset.format === f)));
     });
   });
 
