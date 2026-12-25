@@ -240,10 +240,49 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeCinema();
+      closeInviteModal();
       setDrawer(false);
       setMobileMenu(false);
     }
   });
+
+  // 8b. Interactive Digital Invitation Preview Modal
+  const inviteModal = document.getElementById("invite-modal");
+  const inviteFrame = document.getElementById("invite-frame");
+  const inviteTitle = document.getElementById("invite-title");
+  const inviteNewTab = document.getElementById("invite-new-tab");
+  const inviteClose = document.getElementById("invite-close");
+
+  function openInviteModal(src, title) {
+    if (!inviteModal || !inviteFrame) return;
+    inviteTitle.textContent = title || "Digital Invitation Preview";
+    inviteFrame.src = src;
+    if (inviteNewTab) inviteNewTab.href = src;
+    inviteModal.classList.add("is-open");
+    inviteModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeInviteModal() {
+    if (!inviteModal || !inviteFrame) return;
+    inviteFrame.src = "about:blank";
+    inviteModal.classList.remove("is-open");
+    inviteModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll(".btn-invite-preview").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openInviteModal(btn.dataset.src, btn.dataset.title);
+    });
+  });
+
+  if (inviteClose) inviteClose.addEventListener("click", closeInviteModal);
+  if (inviteModal) {
+    inviteModal.addEventListener("click", (e) => {
+      if (e.target === inviteModal) closeInviteModal();
+    });
+  }
 
   // 9. Services Accordion
   const serviceItems = Array.from(document.querySelectorAll(".service-item"));
@@ -473,8 +512,8 @@
       wa: "Hi Parth! I'd like to ask about pricing for a video edit.",
     },
     services: {
-      reply: "Instagram Reels, YouTube Shorts, YouTube Videos, Cinematic Edits, Trending Reels, Photo Editing, Basic Color Grading, and Social Media Content Editing.",
-      wa: "Hi Parth! I want to book an editing service.",
+      reply: "Instagram Reels, YouTube Shorts, YouTube Videos, Cinematic Edits, Trending Reels, Photo Editing, Color Grading, Social Media Content, and Digital Invitation Cards for Weddings & Events.",
+      wa: "Hi Parth! I want to book an editing or digital invitation service.",
     },
     tools: {
       reply: "Crafted using CapCut, Google Flow, Insta Edits, PixelLab, and mobile-first editing tools built for fast client turnarounds.",
